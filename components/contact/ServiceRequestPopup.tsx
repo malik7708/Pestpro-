@@ -174,7 +174,7 @@ export function ServiceRequestPopup() {
             </p>
           </aside>
 
-          <section className="relative bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-14 lg:py-12">
+          <section className="relative bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-10">
             <button
               type="button"
               onClick={close}
@@ -193,11 +193,11 @@ export function ServiceRequestPopup() {
               className="mb-7 h-auto w-44 md:hidden"
             />
 
-            <div className="mb-7 pr-12 sm:mb-8">
+            <div className="mb-7 pr-12 sm:mb-8 sm:pr-0">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#08a9c2]">
                 Free inspection
               </p>
-              <h2 id="service-request-title" className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#14243a] sm:text-4xl">
+              <h2 id="service-request-title" className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#14243a] sm:text-4xl lg:text-[34px]">
                 Request a free inspection.
               </h2>
               <p className="mt-3 text-base leading-6 text-slate-500 sm:text-lg">
