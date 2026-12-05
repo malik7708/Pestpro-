@@ -171,14 +171,14 @@ export function HeroSection() {
                       </div>
 
                       <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 lg:inset-x-6 lg:bottom-6">
-                        <div className="rounded-[20px] border border-white/55 bg-white/92 p-4 shadow-2xl backdrop-blur-md sm:rounded-[24px] sm:p-5">
+                        <div className="rounded-[20px] border border-white/25 bg-[#103125]/80 p-4 shadow-2xl backdrop-blur-sm sm:rounded-[24px] sm:p-5">
                           <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-green-100 sm:text-[11px]">
                             Enterprise-ready support
                           </div>
-                          <h2 className="mt-1 font-display text-lg font-semibold tracking-tight text-[#d5ee94] sm:mt-2 sm:text-xl lg:text-xl">
+                          <h2 className="mt-1 font-display text-lg font-semibold tracking-tight text-[#d8f06b] sm:mt-2 sm:text-xl lg:text-xl">
                             Pest control designed around your property
                           </h2>
-                          <p className="mt-2 text-xs leading-6 text-gray-50 sm:mt-3 sm:text-sm sm:leading-7">
+                          <p className="mt-2 text-xs leading-6 text-white/90 sm:mt-3 sm:text-sm sm:leading-7">
                             For homes, offices, warehouses, and managed sites across Rawalpindi/Islamabad and nearby areas.
                           </p>
                         </div>
