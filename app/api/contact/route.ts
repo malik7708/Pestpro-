@@ -78,6 +78,7 @@ export async function POST(req: NextRequest) {
       if (firstName.length < 2) errors.firstName = "First name must be at least 2 characters";
       if (lastName.length < 2) errors.lastName = "Last name must be at least 2 characters";
       if (!phone || !isValidPhone(phone)) errors.phone = "Please enter a valid phone number";
+      if (email && !isValidEmail(email)) errors.email = "Please enter a valid email address";
       if (!service) errors.service = "Please select a service";
     } else {
       if (name.length < 2) errors.name = "Name must be at least 2 characters";
