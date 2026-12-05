@@ -1,0 +1,4 @@
+ALTER TABLE "ContactMessage"
+ALTER COLUMN "email" DROP NOT NULL,
+ALTER COLUMN "message" DROP NOT NULL,
+ADD COLUMN "service" TEXT;

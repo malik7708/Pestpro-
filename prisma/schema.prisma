@@ -17,8 +17,9 @@ model User {
 model ContactMessage {
   id        Int      @id @default(autoincrement())
   name      String
-  email     String
+  email     String?
   phone     String
-  message   String
+  message   String?
+  service   String?
   createdAt DateTime @default(now())
 }

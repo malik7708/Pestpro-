@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
-    "build": "prisma generate && next build --webpack",
+    "build": "prisma migrate deploy && npm run build:app",
+    "build:app": "prisma generate && next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "optimize-images": "node scripts/optimize-images.mjs"
@@ -27,8 +28,8 @@
     "dotenv": "^17.4.2",
     "framer-motion": "^12.38.0",
     "lucide-react": "^1.8.0",
-    "next": "^16.4.5",
-    "nodemailer": "^10.1.4",
+    "next": "^16.5.0",
+    "nodemailer": "^10.6.3",
     "pg": "^8.20.0",
     "postcss": "^8.5.23",
     "react": "19.2.4",
@@ -37,7 +38,7 @@
     "react-hook-form": "^7.72.1",
     "tailwindcss": "^4.3.3",
     "typescript": "^5",
-    "zod": "^4.6.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "dotenv-cli": "^11.0.0",
@@ -50,11 +51,13 @@
     "typescript-eslint": "^8.71.1"
   },
   "overrides": {
+    "effect": "^3.22.6",
+    "flatted": "^3.5.0",
     "@prisma/config": {
       "deepmerge-ts": "^8.0.2"
     },
     "prisma": {
-      "mysql2": "^3.24.5"
+      "mysql2": "^3.26.0"
     }
   }
 }

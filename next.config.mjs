@@ -1,4 +1,7 @@
 const nextConfig = {
+  experimental: {
+    agentUpgrade: 'security',
+  },
   allowedDevOrigins: ['192.168.18.79'],
   images: {
     unoptimized: true,

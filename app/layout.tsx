@@ -8,6 +8,7 @@ import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { FadeIn } from "@/components/ui/motion";
 import { PageTransition } from "@/components/ui/PageTransition";
+import { ServiceRequestPopup } from "@/components/contact/ServiceRequestPopup";
 
 const raleway = Raleway({
   subsets: ["latin"],
@@ -115,6 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
           </FadeIn>
           <WhatsAppButton />
+          <ServiceRequestPopup />
           <FadeIn delay={0.16}>
             <ScrollToTop />
           </FadeIn>

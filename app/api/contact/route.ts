@@ -23,6 +23,18 @@ function isValidEmail(email: string) {
 function isValidPhone(phone: string) {
   return /^[\d\s\+\-\(\)]{7,15}$/.test(phone);
 }
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character];
+  });
+}
 
 // Simple rate limiting (in production, use Redis or similar)
 const rateLimit = new Map<string, number>();
@@ -32,7 +44,19 @@ const MAX_REQUESTS = 3;
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { name, phone, email, message } = body;
+    const isQuickRequest =
+      typeof body.firstName === "string" && typeof body.lastName === "string";
+    const firstName = isQuickRequest ? body.firstName.trim() : "";
+    const lastName = isQuickRequest ? body.lastName.trim() : "";
+    const name = isQuickRequest
+      ? `${firstName} ${lastName}`.trim()
+      : typeof body.name === "string"
+        ? body.name.trim()
+        : "";
+    const phone = typeof body.phone === "string" ? body.phone.trim() : "";
+    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    const message = typeof body.message === "string" ? body.message.trim() : "";
+    const service = typeof body.service === "string" ? body.service.trim() : "";
 
     // Basic rate limiting
     const clientIP = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown';
@@ -50,10 +74,17 @@ export async function POST(req: NextRequest) {
 
     // Validation
     const errors: Record<string, string> = {};
-    if (!name || name.trim().length < 2) errors.name = "Name must be at least 2 characters";
-    if (!phone || !isValidPhone(phone)) errors.phone = "Please enter a valid phone number";
-    if (!email || !isValidEmail(email)) errors.email = "Please enter a valid email address";
-    if (!message || message.trim().length < 10) errors.message = "Message must be at least 10 characters";
+    if (isQuickRequest) {
+      if (firstName.length < 2) errors.firstName = "First name must be at least 2 characters";
+      if (lastName.length < 2) errors.lastName = "Last name must be at least 2 characters";
+      if (!phone || !isValidPhone(phone)) errors.phone = "Please enter a valid phone number";
+      if (!service) errors.service = "Please select a service";
+    } else {
+      if (name.length < 2) errors.name = "Name must be at least 2 characters";
+      if (!phone || !isValidPhone(phone)) errors.phone = "Please enter a valid phone number";
+      if (!email || !isValidEmail(email)) errors.email = "Please enter a valid email address";
+      if (message.length < 10) errors.message = "Message must be at least 10 characters";
+    }
 
     if (Object.keys(errors).length > 0) {
       return NextResponse.json({ success: false, errors }, { status: 400 });
@@ -63,10 +94,11 @@ export async function POST(req: NextRequest) {
     const prisma = getPrismaClient();
     const contactMessage = await prisma.contactMessage.create({
       data: {
-        name: name.trim(),
-        phone: phone.trim(),
-        email: email.trim().toLowerCase(),
-        message: message.trim(),
+        name,
+        phone,
+        email: email || null,
+        message: message || null,
+        service: service || null,
       },
     });
 
@@ -75,6 +107,11 @@ export async function POST(req: NextRequest) {
     // Send email notification
     try {
       const transporter = nodemailer.createTransport(emailConfig);
+      const safeName = escapeHtml(name);
+      const safePhone = escapeHtml(phone);
+      const safeEmail = escapeHtml(email);
+      const safeService = escapeHtml(service);
+      const safeMessage = escapeHtml(message);
 
       // Verify connection
       await transporter.verify();
@@ -92,15 +129,16 @@ export async function POST(req: NextRequest) {
 
             <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin: 20px 0;">
               <h3 style="color: #374151; margin-top: 0;">Customer Details:</h3>
-              <p><strong>Name:</strong> ${name}</p>
-              <p><strong>Phone:</strong> ${phone}</p>
-              <p><strong>Email:</strong> ${email}</p>
+              <p><strong>Name:</strong> ${safeName}</p>
+              <p><strong>Phone:</strong> ${safePhone}</p>
+              ${email ? `<p><strong>Email:</strong> ${safeEmail}</p>` : ""}
+              ${service ? `<p><strong>Service requested:</strong> ${safeService}</p>` : ""}
             </div>
 
-            <div style="background: #fef3c7; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #f59e0b;">
+            ${message ? `<div style="background: #fef3c7; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #f59e0b;">
               <h3 style="color: #92400e; margin-top: 0;">Message:</h3>
-              <p style="color: #78350f; white-space: pre-wrap;">${message}</p>
-            </div>
+              <p style="color: #78350f; white-space: pre-wrap;">${safeMessage}</p>
+            </div>` : ""}
 
             <div style="background: #ecfdf5; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #10b981;">
               <h3 style="color: #065f46; margin-top: 0;">Action Required:</h3>
