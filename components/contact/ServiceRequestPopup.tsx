@@ -122,17 +122,17 @@ export function ServiceRequestPopup() {
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
         }}
-        className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-6xl overflow-y-auto border-0 bg-white p-0 text-[#14243a] shadow-2xl backdrop:bg-slate-950/75 backdrop:backdrop-blur-sm sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)]"
+        className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-4xl overflow-y-auto border-0 bg-white p-0 text-[#14243a] shadow-2xl backdrop:bg-slate-950/75 backdrop:backdrop-blur-sm sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)]"
       >
-        <div className="grid md:grid-cols-[44%_56%]">
-          <aside className="relative hidden min-h-[620px] flex-col justify-between overflow-hidden bg-[#071b2c] px-8 py-10 text-white md:flex lg:px-11 lg:py-12">
+        <div className="grid md:grid-cols-[42%_58%]">
+          <aside className="relative hidden min-h-[460px] flex-col justify-between overflow-hidden bg-brand-green-dark px-6 py-7 text-white md:flex lg:px-8 lg:py-8">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-44 -right-36 h-[420px] w-[420px] rotate-45 border border-cyan-400/15"
+              className="pointer-events-none absolute -bottom-44 -right-36 h-[360px] w-[360px] rotate-45 border border-brand-green-light/20"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-28 -right-20 h-[300px] w-[300px] rotate-45 border border-cyan-400/10"
+              className="pointer-events-none absolute -bottom-28 -right-20 h-[260px] w-[260px] rotate-45 border border-brand-green-light/15"
             />
 
             <div className="relative z-10">
@@ -141,27 +141,27 @@ export function ServiceRequestPopup() {
                 alt="Islamabad Pest Control"
                 width={280}
                 height={70}
-                sizes="280px"
-                className="h-auto w-full max-w-[280px]"
+                sizes="240px"
+                className="h-auto w-full max-w-[240px] rounded-lg"
               />
             </div>
 
-            <div className="relative z-10 my-10">
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
+            <div className="relative z-10 my-7">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-green-100">
                 Free inspection
               </p>
-              <h3 className="max-w-sm text-3xl font-bold leading-tight tracking-tight lg:text-4xl">
+              <h3 className="max-w-sm text-2xl font-bold leading-tight tracking-tight lg:text-3xl">
                 Better protection. Healthier spaces.
               </h3>
-              <p className="mt-4 max-w-sm text-sm leading-6 text-slate-300">
+              <p className="mt-3 max-w-sm text-sm leading-5 text-slate-200">
                 Get reliable pest control for your home or business in Islamabad.
               </p>
 
-              <ul className="mt-8 space-y-4">
+              <ul className="mt-6 space-y-3">
                 {benefits.map((benefit) => (
-                  <li key={benefit} className="flex items-center gap-3 text-sm text-slate-200">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-cyan-400/50 text-cyan-300">
-                      <Plus className="h-3.5 w-3.5" />
+                  <li key={benefit} className="flex items-center gap-3 text-sm text-slate-100">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center border border-brand-green-light/60 text-brand-green-100">
+                      <Plus className="h-3 w-3" />
                     </span>
                     {benefit}
                   </li>
@@ -174,12 +174,12 @@ export function ServiceRequestPopup() {
             </p>
           </aside>
 
-          <section className="relative bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-10">
+          <section className="relative bg-white px-4 py-5 sm:px-7 sm:py-7 lg:px-8 lg:py-8">
             <button
               type="button"
               onClick={close}
               aria-label="Close service request form"
-              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center border border-[#14243a] text-[#14243a] transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13b9d1] sm:right-6 sm:top-6"
+              className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center border border-[#14243a] text-[#14243a] transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green sm:right-5 sm:top-5"
             >
               <X className="h-5 w-5" />
             </button>
@@ -189,40 +189,40 @@ export function ServiceRequestPopup() {
               alt="Islamabad Pest Control"
               width={280}
               height={70}
-              sizes="176px"
-              className="mb-7 h-auto w-44 md:hidden"
+              sizes="144px"
+              className="mb-4 h-auto w-36 rounded-lg md:hidden"
             />
 
-            <div className="mb-7 pr-12 sm:mb-8 sm:pr-0">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#08a9c2]">
+            <div className="mb-5 pr-10 sm:mb-6 sm:pr-0">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-green">
                 Free inspection
               </p>
-              <h2 id="service-request-title" className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#14243a] sm:text-4xl lg:text-[34px]">
+              <h2 id="service-request-title" className="mt-2 text-2xl font-bold leading-tight tracking-tight text-[#14243a] sm:text-3xl">
                 Request a free inspection.
               </h2>
-              <p className="mt-3 text-base leading-6 text-slate-500 sm:text-lg">
+              <p className="mt-2 text-sm leading-5 text-slate-500 sm:text-base">
                 Share your details and our team will call you back.
               </p>
             </div>
 
             {success ? (
-              <div className="py-8 text-center" role="status">
-                <CheckCircle className="mx-auto h-12 w-12 text-[#08a9c2]" />
-                <h3 className="mt-4 text-xl font-bold text-[#14243a]">Request received!</h3>
+              <div className="py-6 text-center" role="status">
+                <CheckCircle className="mx-auto h-10 w-10 text-brand-green" />
+                <h3 className="mt-3 text-xl font-bold text-[#14243a]">Request received!</h3>
                 <p className="mt-2 text-sm text-slate-600">
                   Thanks for contacting us. Our team will call you shortly.
                 </p>
                 <button
                   type="button"
                   onClick={close}
-                  className="mt-6 border border-[#14243a] bg-[#14243a] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#203a57]"
+                  className="mt-5 border border-brand-green bg-brand-green px-6 py-2.5 text-sm font-bold text-white transition hover:bg-brand-green-dark"
                 >
                   Close
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid gap-4 sm:grid-cols-2">
+              <form onSubmit={handleSubmit} className="space-y-2.5 sm:space-y-3">
+                <div className="grid grid-cols-2 gap-2 sm:gap-3">
                   <label className="sr-only" htmlFor="service-request-first-name">
                     First name
                   </label>
@@ -236,7 +236,7 @@ export function ServiceRequestPopup() {
                     maxLength={80}
                     disabled={loading}
                     placeholder="First name"
-                    className="h-[58px] w-full border border-[#d6e1ea] bg-[#fbfdff] px-4 text-[15px] text-[#14243a] outline-none transition placeholder:text-slate-500 focus:border-[#08a9c2] focus:ring-1 focus:ring-[#08a9c2] disabled:opacity-60"
+                    className="h-12 w-full border border-[#d6e1ea] bg-[#fbfdff] px-3 text-sm text-[#14243a] outline-none transition placeholder:text-slate-500 focus:border-brand-green focus:ring-1 focus:ring-brand-green disabled:opacity-60 sm:px-4 sm:text-[15px]"
                   />
                   <label className="sr-only" htmlFor="service-request-last-name">
                     Last name
@@ -251,7 +251,7 @@ export function ServiceRequestPopup() {
                     maxLength={80}
                     disabled={loading}
                     placeholder="Last name"
-                    className="h-[58px] w-full border border-[#d6e1ea] bg-[#fbfdff] px-4 text-[15px] text-[#14243a] outline-none transition placeholder:text-slate-500 focus:border-[#08a9c2] focus:ring-1 focus:ring-[#08a9c2] disabled:opacity-60"
+                    className="h-12 w-full border border-[#d6e1ea] bg-[#fbfdff] px-3 text-sm text-[#14243a] outline-none transition placeholder:text-slate-500 focus:border-brand-green focus:ring-1 focus:ring-brand-green disabled:opacity-60 sm:px-4 sm:text-[15px]"
                   />
                 </div>
 
@@ -266,10 +266,10 @@ export function ServiceRequestPopup() {
                   maxLength={254}
                   disabled={loading}
                   placeholder="Email"
-                  className="h-[58px] w-full border border-[#d6e1ea] bg-[#fbfdff] px-4 text-[15px] text-[#14243a] outline-none transition placeholder:text-slate-500 focus:border-[#08a9c2] focus:ring-1 focus:ring-[#08a9c2] disabled:opacity-60"
+                  className="h-12 w-full border border-[#d6e1ea] bg-[#fbfdff] px-3 text-sm text-[#14243a] outline-none transition placeholder:text-slate-500 focus:border-brand-green focus:ring-1 focus:ring-brand-green disabled:opacity-60 sm:px-4 sm:text-[15px]"
                 />
 
-                <div className="flex h-[58px] border border-[#d6e1ea] bg-[#fbfdff] transition focus-within:border-[#08a9c2] focus-within:ring-1 focus-within:ring-[#08a9c2]">
+                <div className="flex h-12 border border-[#d6e1ea] bg-[#fbfdff] transition focus-within:border-brand-green focus-within:ring-1 focus-within:ring-brand-green">
                   <span className="flex shrink-0 items-center gap-2 border-r border-[#d6e1ea] bg-[#f3f7fa] px-3 text-sm text-[#14243a] sm:px-4">
                     <svg aria-hidden="true" viewBox="0 0 24 16" className="h-4 w-6">
                       <rect width="24" height="16" fill="#01411c" />
@@ -294,7 +294,7 @@ export function ServiceRequestPopup() {
                     pattern="[\d\s()+-]+"
                     disabled={loading}
                     placeholder="Phone number"
-                    className="min-w-0 flex-1 border-0 bg-transparent px-4 text-[15px] text-[#14243a] outline-none placeholder:text-slate-500"
+                    className="min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-[#14243a] outline-none placeholder:text-slate-500 sm:px-4 sm:text-[15px]"
                   />
                 </div>
 
@@ -307,7 +307,7 @@ export function ServiceRequestPopup() {
                   required
                   defaultValue=""
                   disabled={loading}
-                  className="h-[58px] w-full border border-[#d6e1ea] bg-[#fbfdff] px-4 text-[15px] text-slate-500 outline-none transition focus:border-[#08a9c2] focus:ring-1 focus:ring-[#08a9c2] disabled:opacity-60"
+                  className="h-12 w-full border border-[#d6e1ea] bg-[#fbfdff] px-3 text-sm text-slate-500 outline-none transition focus:border-brand-green focus:ring-1 focus:ring-brand-green disabled:opacity-60 sm:px-4 sm:text-[15px]"
                 >
                   <option value="" disabled>
                     Select a service
@@ -328,13 +328,13 @@ export function ServiceRequestPopup() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex h-[62px] w-full items-center justify-center gap-3 bg-[#14bfd7] px-5 text-[15px] font-semibold text-[#082236] transition hover:bg-[#08acc7] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex h-12 w-full items-center justify-center gap-3 bg-brand-green px-5 text-sm font-semibold text-white transition hover:bg-brand-green-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green disabled:cursor-not-allowed disabled:opacity-60 sm:text-[15px]"
                 >
                   {loading && <Loader2 className="h-4 w-4 animate-spin" />}
                   {loading ? "Sending request..." : "Request inspection"}
                   {!loading && <ArrowUpRight className="h-5 w-5" />}
                 </button>
-                <p className="pt-1 text-center text-xs text-slate-500">
+                <p className="pt-0.5 text-center text-xs text-slate-500">
                   We&apos;ll only use your details to respond to your request.
                 </p>
               </form>
