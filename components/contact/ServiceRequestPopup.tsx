@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, CheckCircle, Loader2, Plus, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 
-const STORAGE_KEY = "ic-pestcontrol-service-popup-seen";
+const SUBMITTED_KEY = "ic-pestcontrol-service-popup-submitted";
 
 const services = [
   "Termite Control",
@@ -29,18 +30,23 @@ export function ServiceRequestPopup() {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
-    if (sessionStorage.getItem(STORAGE_KEY)) return;
+    let hasSubmitted = false;
+    try {
+      hasSubmitted = localStorage.getItem(SUBMITTED_KEY) === "true";
+    } catch (storageError) {
+      console.error("Unable to read the service request submission status.", storageError);
+    }
 
+    const shouldOfferPopup = pathname === "/" && !hasSubmitted;
     const timer = window.setTimeout(() => {
-      if (sessionStorage.getItem(STORAGE_KEY)) return;
-      sessionStorage.setItem(STORAGE_KEY, "true");
-      setOpen(true);
-    }, 5000);
+      setOpen(shouldOfferPopup);
+    }, shouldOfferPopup ? 5000 : 0);
 
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -50,13 +56,7 @@ export function ServiceRequestPopup() {
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
-  const openPopup = () => {
-    sessionStorage.setItem(STORAGE_KEY, "true");
-    setOpen(true);
-  };
-
   const close = () => {
-    sessionStorage.setItem(STORAGE_KEY, "true");
     setOpen(false);
   };
 
@@ -97,6 +97,14 @@ export function ServiceRequestPopup() {
         return;
       }
 
+      try {
+        localStorage.setItem(SUBMITTED_KEY, "true");
+      } catch (storageError) {
+        console.error("Unable to save the service request submission status.", storageError);
+        setError(
+          "Your request was received, but this browser may show the form again on your next visit."
+        );
+      }
       setSuccess(true);
     } catch {
       setError("Connection error. Please try again or call us directly.");
@@ -107,14 +115,6 @@ export function ServiceRequestPopup() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={openPopup}
-        className="fixed bottom-6 left-5 z-40 border border-[#2f6b4f] bg-[#2f6b4f] px-5 py-3 text-sm font-bold text-white shadow-xl transition hover:bg-[#235440] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f6b4f]"
-      >
-        Request a callback
-      </button>
-
       <dialog
         ref={dialogRef}
         aria-labelledby="service-request-title"
@@ -212,6 +212,11 @@ export function ServiceRequestPopup() {
                 <p className="mt-2 text-sm text-slate-600">
                   Thanks for contacting us. Our team will call you shortly.
                 </p>
+                {error && (
+                  <p className="mt-2 text-sm text-amber-700" role="status">
+                    {error}
+                  </p>
+                )}
                 <button
                   type="button"
                   onClick={close}
@@ -291,7 +296,7 @@ export function ServiceRequestPopup() {
                     required
                     minLength={7}
                     maxLength={15}
-                    pattern="[\d\s()+-]+"
+                    pattern={"(?:[0-9]|\\s|\\(|\\)|\\+|-)+"}
                     disabled={loading}
                     placeholder="Phone number"
                     className="min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-[#14243a] outline-none placeholder:text-slate-500 sm:px-4 sm:text-[15px]"
